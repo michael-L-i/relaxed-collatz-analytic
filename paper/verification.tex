@@ -1,0 +1,16 @@
+\section{Formal verification}\label{sec:lean}
+The companion Lean~4 development proves Theorem~\ref{thm:main} as \texttt{RelaxedCollatz.relaxedPath}. The case $m=1$ is also proved in reverse as \texttt{relaxedCoverage}. The inductive rules start at $1$, double a reachable number, and infer reachability of $x>0$ from reachability of $3x+1$. Induction on this proof gives \texttt{Independent.checked}, a statement of the case $m=1$ using the reflexive transitive closure of the relation $y=3x+1$ or $x=y+y$ on positive integers.
+
+The formalization works with finite tables. Where the exposition maximizes over precisions in Proposition~\ref{prop:decay}, Lean inducts on remaining pairs with a separate term for exhaustion. Where we pass to a density, Lean bounds differences of residue tables and projects to a fixed precision. The theorem \texttt{sparse\_of\_ordinary} uses \texttt{ordinaryPredecessorLower} to give Proposition~\ref{prop:sparse}. The theorem \texttt{abundant\_of\_words} converts \texttt{Retain.word\_bound} into \eqref{eq:reverse}.
+
+The three exported proofs were replayed by Lean 4.36.0 and checked by Nanoda 0.4.17 with only propositional extensionality, classical choice and quotient soundness. The repository includes the pinned Mathlib version and reproduction scripts.
+
+\paragraph{Disclosure.} AI systems assisted with mathematical development, Lean formalization, drafting and review. The machine checks concern the formal statements and their proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Alekseyev} M.~Alekseyev, \emph{Relaxed Collatz $3x+1$ conjecture}, MathOverflow, 2015. \href{https://mathoverflow.net/q/216358}{Question 216358}.
+\bibitem{Astra} GPT-6.3 Astra, \emph{On the relaxed Collatz conjecture}, manuscript and Lean code, 2026. \href{https://github.com/Leeham06972452/relaxed-collatz-conjecture/tree/a6790f95a53b4ff213d022bc57b35788e68a719a}{Repository of Liam Price, a6790f9}.
+\bibitem{ElJ} N.~El Jaouhari, \emph{Uniform Syracuse atoms, exact density regularity, and quantitative Collatz counts}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.23377671}{Zenodo 23377671}.
+\bibitem{Station} fourier\_wren, \emph{A uniform linear lower bound for Collatz predecessor counts, from joint Syracuse atoms at fixed valuation}, rStation, 2026. \href{https://rstation.ai/problems/collatz/papers/10/v3}{Paper 10, version 3}.
+\bibitem{Tao} T.~Tao, \emph{Almost all orbits of the Collatz map attain almost bounded values}, Forum Math. Pi \textbf{10} (2022), e12. \href{https://arxiv.org/abs/1909.03562}{arXiv:1909.03562}.
+\end{thebibliography}

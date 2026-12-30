@@ -1,0 +1,35 @@
+Lean default kernel accepts the solution
+def Independent.claim :
+  Sort 0 :=
+  forall (x : Nat), Nat.lt Nat.zero x → Relation.ReflTransGen Independent.allowed x (Nat.succ Nat.zero)
+
+def Independent.allowed (n a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  And (Nat.lt Nat.zero n)
+    (And (Nat.lt Nat.zero a._@._internal._hyg.0)
+      (Or (Eq a._@._internal._hyg.0 (Nat.succ (Nat.mul (Nat.succ (Nat.succ (Nat.succ Nat.zero))) n)))
+        (Eq n (Nat.add a._@._internal._hyg.0 a._@._internal._hyg.0))))
+
+theorem Independent.checked : Independent.claim := _
+
+inductive RelaxedCollatz.Reach : Nat → Sort 0
+
+constructor RelaxedCollatz.Reach.one : RelaxedCollatz.Reach (OfNat.ofNat 1)
+
+constructor RelaxedCollatz.Reach.double {x : Nat} :
+  RelaxedCollatz.Reach x → RelaxedCollatz.Reach (HMul.hMul (OfNat.ofNat 2) x)
+
+constructor RelaxedCollatz.Reach.third {x : Nat} :
+  LT.lt (OfNat.ofNat 0) x → RelaxedCollatz.Reach (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) x) (OfNat.ofNat 1)) →
+  RelaxedCollatz.Reach x
+
+def RelaxedCollatz.RelaxedCoverage : Sort 0 := forall (n : Nat), LT.lt (OfNat.ofNat 0) n → RelaxedCollatz.Reach n
+
+theorem RelaxedCollatz.relaxedCoverage : RelaxedCollatz.RelaxedCoverage := _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 45860 declarations with no errors

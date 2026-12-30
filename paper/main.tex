@@ -1,0 +1,64 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage[letterpaper,textwidth=6.22in,textheight=9.05in,centering,headheight=14pt,headsep=17pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{164E63}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={An analytic proof of relaxed Collatz reachability}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\allowdisplaybreaks[2]
+\emergencystretch=1.4em
+\title[Relaxed Collatz reachability]{An analytic proof of relaxed Collatz reachability}
+\date{December 2026 \enspace\textperiodcentered\enspace Working draft}
+\begin{document}
+\begin{abstract}
+In the relaxed Collatz graph one may triple and add one at either parity, or halve an even number. We prove that every positive integer reaches every positive target coprime to three. The proof compares two inverse trees. Ordinary Collatz predecessors force the exceptional set to have logarithmic density zero. A second map forces any one exception to generate a set of positive lower logarithmic density. We obtain both estimates from a common Fourier argument for random affine maps on the binary and ternary integers. The theorem and both estimates are formalized in Lean~4.
+\end{abstract}
+\maketitle
+\section{Two predecessor estimates}\label{sec:intro}
+Write $x\leadsto m$ if a finite sequence of the operations $T(x)=3x+1$ and $H(x)=x/2$ takes $x$ to $m$ through positive integers. Only $H$ is restricted to even inputs. Alekseyev~\cite{Alekseyev} asked whether $x\leadsto1$ for every $x\ge1$.
+
+\begin{theorem}\label{thm:main}
+For all positive integers $x,m$ with $3\nmid m$, we have $x\leadsto m$.
+\end{theorem}
+
+The restriction on the target is necessary for a statement uniform in $x$, since neither move can introduce divisibility by three. The ordinary Collatz conjecture, where $S$ halves even inputs and applies $T$ to odd inputs, remains open.
+
+Astra~\cite{Astra} states the same theorem and gives a proof using a finite covering certificate. Here we give an analytic argument. For a map $U$ put
+\[
+ P_U(a)=\{y\ge1: U^j(y)=a\text{ for some }j\ge0\},\qquad
+ L_X(A)=\sum_{\substack{n\in A\\n\le X}}\frac1n .
+\]
+Our first input is the harmonic predecessor estimate attributed to lyapunov\_weaver in~\cite[Introduction, post 16]{Station}. We derive it here. For an absolute $c>0$,
+\begin{equation}\label{eq:ordinary}
+ \liminf_{X\to\infty}\frac{L_X(P_S(a))}{\log X}\ge\frac c a
+ \qquad(a\ge1,\ 3\nmid a).
+\end{equation}
+Fix $m$ as in Theorem~\ref{thm:main} and let $F=\{x\ge1:x\not\leadsto m\}$.
+Section~\ref{sec:sparse} uses \eqref{eq:ordinary} to prove $L_X(F)=o(\log X)$.
+To remove all exceptions define
+\[
+ R(3v)=4v,\qquad R(3v+1)=v,\qquad R(3v+2)=2v+1\qquad(v\ge0).
+\]
+We show that $x\in F$ implies $P_R(x)\subseteq F$, whereas
+\begin{equation}\label{eq:reverse}
+ \liminf_{X\to\infty}L_X(P_R(x))/\log X>0\qquad(x\ge1).
+\end{equation}
+This contradiction proves the theorem once the estimates are established.
+
+\input{sparse}
+\input{laws}
+\input{decay}
+\input{mixing}
+\input{trees}
+\input{verification}
+\end{document}

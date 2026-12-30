@@ -1,0 +1,51 @@
+inductive RelaxedCollatz.Fwd : ℕ → ℕ → Prop
+number of parameters: 0
+constructors:
+RelaxedCollatz.Fwd.refl : ∀ (n : ℕ), Fwd n n
+RelaxedCollatz.Fwd.triple : ∀ {n m : ℕ}, Fwd (3 * n + 1) m → Fwd n m
+RelaxedCollatz.Fwd.half : ∀ {n m : ℕ}, n % 2 = 0 → Fwd (n / 2) m → Fwd n m
+theorem RelaxedCollatz.relaxedPath : ∀ (x m : ℕ), m % 3 ≠ 0 → Fwd x m :=
+fun x m hm => relaxed_path_of_estimates ordinaryPredecessorLower ReverseWord.Selected.Retain.word_bound x m hm
+def RelaxedCollatz.Hole35Light.Sparse.OrdinaryLower : Prop :=
+∃ c, 0 < c ∧ ∀ (a : ℕ), a % 3 ≠ 0 → ∃ N, ∀ (X : ℕ), N ≤ X → (↑a)⁻¹ * (c * Real.log ↑X) ≤ reciprocalMass (Sparse.Anc a) X
+def RelaxedCollatz.Hole35Light.ReverseWord.WordBound : Prop :=
+∃ Q y,
+  2 ≤ Q ∧
+    ∀ (a : ℕ),
+      0 < a →
+        a % 2 ^ Q = y % 2 ^ Q →
+          ∃ B C δ,
+            0 < δ ∧
+              ∀ (N : ℕ), Q ≤ N → ∃ S, (∀ w ∈ S, ReverseWord.Stopped a B C N w) ∧ δ ≤ ∑ w ∈ S, 2 ^ N / 3 ^ List.length w
+def RelaxedCollatz.Hole35Light.AbundantAncestors : ℕ → Prop :=
+fun x => ∃ c, 0 < c ∧ ∃ N, ∀ (X : ℕ), N ≤ X → c * Real.log ↑X ≤ reciprocalMass (ReverseAncestor x) X
+'RelaxedCollatz.relaxedPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean default kernel accepts the solution
+inductive RelaxedCollatz.Fwd : Nat → Nat → Sort 0
+
+constructor RelaxedCollatz.Fwd.refl (n : Nat) : RelaxedCollatz.Fwd n n
+
+constructor RelaxedCollatz.Fwd.triple {n m : Nat} :
+  RelaxedCollatz.Fwd (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) n) (OfNat.ofNat 1)) m → RelaxedCollatz.Fwd n m
+
+constructor RelaxedCollatz.Fwd.half {n m : Nat} :
+  Eq (HMod.hMod n (OfNat.ofNat 2)) (OfNat.ofNat 0) → RelaxedCollatz.Fwd (HDiv.hDiv n (OfNat.ofNat 2)) m →
+  RelaxedCollatz.Fwd n m
+
+theorem RelaxedCollatz.relaxedPath (x m : Nat) (hm : Ne (HMod.hMod m (OfNat.ofNat 3)) (OfNat.ofNat 0)) :
+  RelaxedCollatz.Fwd x m :=
+  _
+
+theorem RelaxedCollatz.ordinaryPredecessorLower : RelaxedCollatz.Hole35Light.Sparse.OrdinaryLower := _
+
+theorem RelaxedCollatz.Hole35Light.ReverseWord.Selected.Retain.word_bound :
+  RelaxedCollatz.Hole35Light.ReverseWord.WordBound :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 45834 declarations with no errors

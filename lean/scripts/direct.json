@@ -1,0 +1,13 @@
+{
+  "export_file_path": "direct.export",
+  "use_stdin": false,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "num_threads": 3,
+  "pp_declars": ["Independent.claim", "Independent.allowed", "Independent.checked", "RelaxedCollatz.Reach", "RelaxedCollatz.Reach.one", "RelaxedCollatz.Reach.double", "RelaxedCollatz.Reach.third", "RelaxedCollatz.RelaxedCoverage", "RelaxedCollatz.relaxedCoverage"],
+  "pp_to_stdout": true,
+  "pp_options": {"proofs":false},
+  "print_success_message": true
+}

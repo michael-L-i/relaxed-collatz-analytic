@@ -1,0 +1,106 @@
+\section{Sparsity of failures}\label{sec:sparse}
+
+Fix $3\nmid m$ and let $B(x)$ be $1$ if $x\not\leadsto m$ and $0$ otherwise.
+Thus $B$ is nondecreasing along legal paths. We shall also need
+\begin{equation}\label{eq:transfer}
+ B(4w)\le B(3w)\qquad(w\ge1).
+\end{equation}
+Indeed a path from $3w$ to $m$ must use $T$. If it starts with $i$ halvings,
+then $z=w/2^i$ is integral. From $4w$ take $i$ halvings to $4z$, then
+$T,T,H,H$ to $9z+1$, joining the given path immediately after its first $T$.
+
+\begin{proposition}\label{prop:sparse}
+Assuming \eqref{eq:ordinary}, we have $\sum_{x\le X} B(x)/x=o(\log X)$.
+\end{proposition}
+
+\begin{proof}
+Write $f\approx g$ if $\sum_{n\ge1}|f(n)-g(n)|/n<\infty$.
+This relation survives substitution of any positive integral affine progression
+of positive slope, by injectivity and comparability of the weights.
+
+\smallskip\noindent\textit{Switches.}
+Let $E=\{e:3\nmid e,\ B(e)<B(S(e))\}$, with $S$ the ordinary step.
+The ordinary predecessor sets of distinct $e\in E$ are disjoint, since an
+orbit can change labels only once. Summing \eqref{eq:ordinary} over any
+finite subset and comparing with $\sum_{n\le X}1/n\sim\log X$ gives
+$\sum_{e\in E}1/e<\infty$. Put $\Delta(v)=B(v)-B(2v)\ge0$. Then
+\begin{equation}\label{eq:two-switches}
+ \sum_{3\nmid v}\frac{\Delta(v)}v<\infty,\qquad
+ \sum_{128\mid v}\frac{\Delta(v)}v<\infty.
+\end{equation}
+For the first sum, $\Delta(v)=1$ implies $2v\in E$ when $3\nmid v$.
+For the second, suppose $128\mid v$ and $\Delta(v)=1$. Unless $2v=m$,
+a successful path from $2v$ must begin with $T$, so $B(6v+1)=0$.
+Four ordinary $THH$ blocks carry $6v+1$ to $1+243v/128$,
+since each block multiplies the displacement from $1$ by $3/4$ and
+$4^4\mid 6v$. From $v$ take $T$ to $3v+1$ and replay the moves of
+\[
+ 1\to4\to13\to40\to20\to10\to5\to16\to8\to4\to2\to1 .
+\]
+The initial displacement $3v$ is divisible by $2^7$, so the seven halves
+are exact and the four triplings give the same endpoint. Its label is
+therefore $1$. The ordinary path from $6v+1$ stays prime to three and
+crosses $E$. At each of its twelve possible switch positions the state is
+an injective affine function of $v/128$ comparable to $v$. This proves
+the second bound.
+
+\smallskip\noindent\textit{Powers of three.}
+Set $C(3^k u)=B(u)$ for $3\nmid u$. Write $v_i=128\cdot3^{i-1}u$.
+By \eqref{eq:transfer}, $B(3v_i)\ge B(v_i)-\Delta(v_i)-\Delta(2v_i)$.
+Telescoping and using $B(3^ku)\ge B(128\cdot3^ku)$ gives
+\[
+ (C(3^ku)-B(3^ku))_+\le
+ \sum_{j=0}^6 \Delta(2^ju)+\sum_{i=1}^k\bigl(\Delta(v_i)+\Delta(2v_i)\bigr).
+\]
+Weight by $1/(3^ku)$ and sum. The first term is summable by
+\eqref{eq:two-switches}. For the second,
+$\sum_{k\ge i}1/(3^ku)=1/(2\cdot3^{i-1}u)$ and $3^{i-1}u$ runs through all
+positive integers once. The fixed multiplier $128$ thus suffices at every
+depth. We obtain $(C-B)_+\approx0$ and, by the first bound of
+\eqref{eq:two-switches}, $C(2n)\approx C(n)$.
+
+\smallskip\noindent\textit{Harmonic balance.}
+Both differences
+\[
+ C(3n+1)-C(n),\qquad C(3n+2)-C(2n+1)
+\]
+have summable negative parts with weight $1/n$. Indeed
+$C(Tn)=B(Tn)\ge B(n)$ and $C(3n+2)\approx C(6n+4)=C(T(2n+1))$.
+For bounded $f$ and $d=2,3$,
+\[
+ \sum_{n\le X}\frac1n\sum_{j=0}^{d-1} f(dn+j)
+ =d\sum_{n\le X}\frac{f(n)}n+O(1)
+\]
+by replacing $1/n$ by $d/(dn+j)$ and changing the cutoff.
+Using $C(2n)\approx C(n)$ and $C(3n)=C(n)$, the two differences
+therefore have combined weighted partial sums $O(1)$. Their positive parts
+are summable too. Since $B(n)\le C(3n+1)$, this gives $B\approx C$,
+hence $B(2n)\approx B(3n)\approx B(Tn)\approx B(n)$.
+
+Now $B(4x+1)\approx B(T(4x+1))=B(4T(x))\approx B(x)$,
+which gives $B(2n+1)\approx B(n)$ on even $n$. For odd $n$, $Tn$ is even,
+so $B(2n+1)\approx B(3(2n+1))=B(2Tn+1)\approx B(Tn)\approx B(n)$.
+Finally $2(3n+2)=T(2n+1)$. Thus $B(dn+j)\approx B(n)$ for both
+$d=2,3$ and all $0\le j<d$.
+
+\smallskip\noindent\textit{Overlapping intervals.}
+For either base $d$, call a parent defective if any child has a different
+label. The sum of reciprocals of defective parents converges.
+In $[M,2M)$ all but $o(M)$ roots $a$ have more than $15/16$ of their own
+label in \emph{every} descendant interval
+$I_d(a,k)=[ad^k,(a+1)d^k)$. Indeed the opposite fraction is bounded by
+the sum of $d^{-r}$ over defective descendants at levels $0\le r<k$.
+Summing this bound, even over all levels, over the roots gives at most
+$2M\sum_{n\ge M,\ n\text{ defective}}1/n=o(M)$, since the intervals
+are disjoint across roots and levels and $n<2Md^r$.
+
+By \eqref{eq:ordinary} at $m$, successes occupy a positive proportion
+on infinitely many dyadic bands, since otherwise their harmonic mass
+would be $o(\log X)$. One such binary root propagates a positive
+proportion to every later band. If the assertion failed, there would be $\eta>0$ and arbitrarily late dyadic bands with failure proportion at least $\eta$. In one such band $[M,2M)$ with $M$ sufficiently large choose a binary success root $a$ and a ternary failure
+root $b$ with the property above. Since $\log_2 3$ is irrational, $\{2^i3^{-j}:i,j\ge0\}$ is dense in $(0,\infty)$. Choose
+$i,j\ge0$ with $U=2^i$, $V=3^j$, $1/2<U/V<2$ and
+$|aU-bV|<\min(U,V)/4$, by approximating $b/a$ with $U/V$.
+The two intervals overlap in at least $3\min(U,V)/4$ integers, yet
+at most $(U+V)/16<3\min(U,V)/16$ integers could lie in the overlap, a contradiction.
+\end{proof}

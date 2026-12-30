@@ -1,0 +1,36 @@
+inductive RelaxedCollatz.Reach : ℕ → Prop
+number of parameters: 0
+constructors:
+RelaxedCollatz.Reach.one : RelaxedCollatz.Reach 1
+RelaxedCollatz.Reach.double : ∀ {x : ℕ}, RelaxedCollatz.Reach x → RelaxedCollatz.Reach (2 * x)
+RelaxedCollatz.Reach.third : ∀ {x : ℕ}, 0 < x → RelaxedCollatz.Reach (3 * x + 1) → RelaxedCollatz.Reach x
+def RelaxedCollatz.RelaxedCoverage : Prop :=
+∀ (n : ℕ), 0 < n → RelaxedCollatz.Reach n
+theorem RelaxedCollatz.relaxedCoverage : RelaxedCollatz.RelaxedCoverage :=
+RelaxedCollatz.Hole35Light.relaxed_coverage_of_estimates RelaxedCollatz.ordinaryPredecessorLower
+  RelaxedCollatz.Hole35Light.ReverseWord.Selected.Retain.word_bound
+'RelaxedCollatz.relaxedCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RelaxedCollatz.pathFromOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean default kernel accepts the solution
+inductive RelaxedCollatz.Reach : Nat → Sort 0
+
+constructor RelaxedCollatz.Reach.one : RelaxedCollatz.Reach (OfNat.ofNat 1)
+
+constructor RelaxedCollatz.Reach.double {x : Nat} :
+  RelaxedCollatz.Reach x → RelaxedCollatz.Reach (HMul.hMul (OfNat.ofNat 2) x)
+
+constructor RelaxedCollatz.Reach.third {x : Nat} :
+  LT.lt (OfNat.ofNat 0) x → RelaxedCollatz.Reach (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) x) (OfNat.ofNat 1)) →
+  RelaxedCollatz.Reach x
+
+def RelaxedCollatz.RelaxedCoverage : Sort 0 := forall (n : Nat), LT.lt (OfNat.ofNat 0) n → RelaxedCollatz.Reach n
+
+theorem RelaxedCollatz.relaxedCoverage : RelaxedCollatz.RelaxedCoverage := _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 45850 declarations with no errors

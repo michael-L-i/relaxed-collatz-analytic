@@ -1,0 +1,24 @@
+\section{Two affine laws}\label{sec:laws}
+We use the same construction twice. Let $(p,q)$ be $(2,3)$ or $(3,2)$.
+Choose independent uniform digits in $\{0,\ldots,q-1\}$ and set
+\[
+ \psi_i(z)=\frac{p^i z+c_i}{q},\qquad
+ (c_0,\ldots,c_{q-1})=
+ \begin{cases}(-1,-1,0)&p=2,\\(0,1)&p=3.\end{cases}
+\]
+For $p=2$, each positive integer lies in the domain of exactly one integral branch and that branch gives $R$. For $p=3$, a string of $e-1$ zeros followed by a one gives the map $z\mapsto(3z+1)/2^e$ used for ordinary odd iterates.
+
+For a word $w=(i_1,\ldots,i_d)$, composed outermost digit first, write $s_j=i_1+\cdots+i_j$, $s_0=0$ and $s=s_d$. Then
+\[
+ \Phi_w(z)=\psi_{i_1}\circ\cdots\circ \psi_{i_d}(z)
+ =\frac{p^s z+N_w}{q^d}=\omega_w z+\beta_w,\qquad
+ N_w=\sum_{j=1}^d q^{d-j}p^{s_{j-1}}c_{i_j}.
+\]
+At fixed $d,s$, the integer $N_w$ determines $w$. Indeed $p^{-s}N_w\bmod q$ determines the last digit by the distinct values of $p^{-i}c_i\bmod q$. Subtract its term, divide by $q$ and repeat.
+
+Over $\Z_p$, the ring of compatible residues modulo powers of $p$, the offsets of successive prefixes converge almost surely to $\beta$ since $s_d\to\infty$. Let $\mu_n$ be its probability mass function modulo $p^n$. The law is stationary since, after any fixed prefix $w$, we have
+$\beta=\beta_w+\omega_w\beta'$ with $\beta'$ an independent copy. Over the reals we use only finite prefixes. Independence gives
+\[
+ \E|\beta_w|\le \E|c_i/q|\sum_{r<d}(\E(p^i/q))^r\le d,
+\]
+since the expected slopes are $7/9$ and $1$, respectively.

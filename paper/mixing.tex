@@ -1,0 +1,44 @@
+\section{From cancellation to a positive residue class}\label{sec:mix}
+Give $\Z_p$ normalized Haar measure $\lambda$, so each residue class modulo $p^n$ has mass $p^{-n}$. Write $D_n(z)=p^n\mu_n(z\bmod p^n)$. These functions average to one and $D_l$ is the average of $D_n$ over each class modulo $p^l$ when $l\le n$.
+
+\begin{lemma}\label{lem:mix}
+There is a probability density $f$ for $\beta$ with
+$\norm{D_l-f}_1\ll_A l^{-A}$ for all $A>0$.
+\end{lemma}
+\begin{proof}
+Take $d=\lfloor n\log_q p\rfloor$. Choose a constant $\theta$ strictly between $(q-1)\log_q(p)/2$ and $1$. Discard prefixes of length $d$ with $s>\theta n$ or $|\beta_w|>n^C$ over the reals. Their total probability is $O(e^{-c n}+n^{1-C})$ by concentration for bounded independent digits and the first moment bound. They cost at most twice this in $\norm{D_n-D_{n-1}}_1$, since averaging contracts the norm.
+
+Group the remaining prefixes by $s$. At each residue modulo $p^n$ the offset determines $N_w$ modulo $p^n$, with $|N_w|\le q^d n^C$. Thus at most $O(n^C)$ words in the group contribute there. Each has probability $q^{-d}\le q p^{-n}$, so the offset subprobability has density of $L^2$ norm $O(n^{C/2})$ by its mass bound. Its contribution to $D_n$ is the convolution with the probability law of $p^s q^{-d}\beta'$. Subtracting the average at level $n-1$ leaves just characters of order $p^n$. On them the convolution multiplier has modulus $O_A((n-s)^{-A})$ by Proposition~\ref{prop:decay}, since $q$ is a unit. Parseval bounds the $L^2$ norm, and hence the $L^1$ norm, by $O_A(n^{C/2-A})$. Summing over $O(n)$ groups gives
+\[
+ \norm{D_n-D_{n-1}}_1\ll_{A,C}n^{1-C}+n^{1+C/2-A}+e^{-cn}.
+\]
+Choosing $C$, then $A$, large gives any prescribed power. Summation gives the claim, since the limit has the prescribed mass on every residue class.
+\end{proof}
+
+\begin{proposition}\label{prop:class}
+For each law there exist $Q\ge3$, $y\bmod p^Q$, $\delta>0$ and an event $E$ on digit strings such that
+\begin{equation}\label{eq:cyl}
+ \Prob(E,\ \beta\equiv a\bmod p^t)\ge\delta p^{-t}
+ \qquad(t\ge Q,\ a\equiv y\bmod p^Q).
+\end{equation}
+On $E$ every real prefix offset is bounded in absolute value by a fixed $B_0$. For $p=2$ the first prefix with $s\ge N$ has length at most $C_0 N$ for all $N\ge1$.
+\end{proposition}
+
+\begin{proof}
+We adapt the selected blocks of El Jaouhari~\cite[Sections 3--4]{ElJ}. For a word $w$ let $\mathcal L_w h$ be zero outside $\Phi_w(\Z_p)$ and equal $\omega_w h(z)$ at $\Phi_w(z)$. This pushes the density $h$ forward with weight $q^{-d}$, as the image occupies a proportion $p^{-s}$. Thus $\norm{\mathcal L_w h}_1=q^{-d}\norm h_1$, $\mathcal L_{wu}=\mathcal L_w\mathcal L_u$, and $\sum_{|w|=d}\mathcal L_w f=f$ almost everywhere.
+
+Suppose $\Gamma$ consists of length-$d$ words with $|\beta_w|\le B_0$ and $\omega_w\le\Omega$. If $h$ is constant modulo $p^l$, then
+\begin{equation}\label{eq:smear}
+ \left\|\sum_{w\in\Gamma}\mathcal L_w h\right\|_\infty
+ \le ((q-1)d+1)(B_0+p^l\Omega)\norm h_1 .
+\end{equation}
+It suffices to test integer arguments $x$ by local constancy. At fixed $s$, $\omega_w$ is constant and the contributing inputs $(q^d x-N_w)/p^s$ are distinct integers in an interval of length $B_0/\omega_w$ since all offsets have the same sign. Each residue modulo $p^l$ occurs at most $1+B_0/(p^l\omega_w)$ times. Multiply by $\omega_w$, sum against $|h|$ and then sum over totals.
+
+Index blocks by $j\ge0$. In the binary case use length $b_j=64(j+1)$ and retain totals between $b_j/2$ and $3b_j/2$. In the ternary case take $b_j=500(j+1)$ and retain totals at most $3b_j/5$. Rejection costs $O(e^{-c b_j})$ by concentration. Every test has positive success probability, so by independence their intersection $E$ has positive probability. Let $d_j=\sum_{i<j} b_i$ and let $\Gamma_j$ be the retained length-$d_j$ words. Then $\omega_w\le e^{-c' d_j}$ on $\Gamma_j$ since $2^{3/2}<3$ and $3^{3/5}<2$. A partial block has offset of magnitude at most $4^{b_j}$ by composition. Thus $B_0=\sum_j e^{-c'd_j}4^{b_j}<\infty$ works for all prefixes through retained blocks. In the binary case, if the first crossing is in block $j$, then $d_j/2<N$ and $d_j+b_j=O(N)$.
+
+Set $g_j=\sum_{w\in\Gamma_j}\mathcal L_wD_{b_j}$. Its increment is the same sum of operators applied to
+\[
+ h_j=\sum_{u\ \mathrm{retained\ in\ block}\ j} \mathcal L_u D_{b_{j+1}}-D_{b_j}.
+\]
+It is $h_j$ that is constant modulo $p^{l_j}$, with $l_j=(q-1)b_j+b_{j+1}$. Replacing both densities by $f$ and restoring the rejected words gives zero. Hence $\norm{h_j}_1\ll_A b_j^{-A}$ by Lemma~\ref{lem:mix}. In \eqref{eq:smear}, $p^{l_j}e^{-c'd_j}$ is bounded and $d_j=O((j+1)^2)$. Taking $A=5$ gives summable uniform increments. The continuous limit $g\ge0$ represents the law restricted to $E$. Indeed replacing $D_{b_j}$ by $f$ costs $o(1)$ in $L^1$ and gives the density restricted to passing the first $j$ tests, whose events decrease to $E$. Since $\int g\,d\lambda=\Prob(E)>0$, continuity gives $g\ge\delta$ on some residue class, proving \eqref{eq:cyl}.
+\end{proof}

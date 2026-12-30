@@ -1,0 +1,41 @@
+\section{Counting integer predecessors}\label{sec:trees}
+We now use Proposition~\ref{prop:class} in opposite directions. For ordinary predecessors we spread the lower bound over all ternary units. For $R$ we move a single starting point into the selected binary class.
+
+\subsection{Ordinary predecessors}
+Take $p=3$. Group the independent fair bits into runs $0^{e-1}1$. The lengths are independent with $\Prob(e=r)=2^{-r}$ for $r\ge1$. The resulting maps $G_e(z)=(3z+1)/2^e$ show that for every $k\ge1$,
+\[
+ \mu_k(a)\ge c_1 3^{-k}\qquad(3\nmid a)
+\]
+with $c_1>0$ independent of $a,k$. Indeed $2$ generates the units modulo $3^{Q+1}$, as $v_3(4^{3^j}-1)=j+1$ by successive cubing. Choose $1\le e\le2\cdot3^Q$ with $2^e a\equiv3y+1\bmod 3^{Q+1}$. For $k>Q$, require this first run and use \eqref{eq:cyl} for the independent tail at $(2^ea-1)/3$ modulo $3^{k-1}$. This gives $c_1=3\delta\,2^{-2\cdot3^Q}$ uniformly. Sum over lifts for $k\le Q$.
+
+Let $b$ be an odd positive integer prime to three, nonperiodic under the odd-to-odd map $z\mapsto(3z+1)/2^{v_2(3z+1)}$. For a word of $k$ runs let $s=\sum e_i$ and $\gamma=G_{e_1}\circ\cdots\circ G_{e_k}(0)$. The tail vanishes modulo $3^k$. Thus $\Prob(\gamma\equiv b\bmod3^k)\ge c_1 3^{-k}$. We may also require $s\le10k$ and keep at least half this bound for large $k$, since
+\[
+ \Prob(s>10k)\le \left((1+\sqrt2)/32\right)^k
+\]
+by the moment $\E 2^{e/2}=1+\sqrt2$.
+
+Invert the word starting at $x_0=b$ by $x_i=(2^{e_i}x_{i-1}-1)/3$. Then $x_k=2^s(b-\gamma)/3^k$ is integral by the congruence. Each intermediate point has denominator dividing a power of three from one end and a power of two from the other, hence is integral. Induction gives positive odd points, so each exponent is the exact valuation of the forward step. The sources are distinct even across depths, since two visits to $b$ would make it periodic. As $x_k\le 2^s b/3^k$, the sum of reciprocals at each large depth is at least $c_1/(2b)$, using word probabilities $2^{-s}$. Summing to $\lfloor\log_2(X/b)/10\rfloor$ gives \eqref{eq:ordinary} for $b$.
+
+For any $a$ prime to three, two exponents $1\le e\le6$ give $2^e a\equiv4$ or $7\bmod9$. Both $b=(2^ea-1)/3$ are odd positive integers prime to three, at most $64a/3$ whose ordinary trajectories visit $a$. Their odd successors coincide with the odd part of $a$. At most one is periodic, since a point of a deterministic cycle has just one predecessor on that cycle. Choosing the other proves \eqref{eq:ordinary} with a uniform constant.
+
+\subsection{Predecessors under the auxiliary map}
+If $y\leadsto m$ and $R(y)>0$, then $R(y)\leadsto m$ by \eqref{eq:transfer} when $3\mid y$ and by $T(v)=3v+1$, $H(T(2v+1))=3v+2$ otherwise. Since $R(0)=0$, this proves $P_R(x)\subseteq F$ for every $x\in F$.
+
+Take $p=2$. From any $x\ge1$ choose a nonperiodic predecessor under $R$. From an even point first go back to the odd point $3x+1$. An odd point $z$ has distinct predecessors $3z+1$ and $(3z+1)/2$, at most one periodic. Further predecessors preserve nonperiodicity.
+
+We can steer this predecessor into $y\bmod 2^Q$. The move $z\mapsto3z+1$ multiplies $2z+1$ by three. Powers of three modulo $2^{Q+1}$ fill the subgroup of units congruent to $1$ or $3\bmod 8$, since $v_2(3^{2^j}-1)=j+2$ for $j\ge1$ by successive squaring. Its two orbits on $z\bmod 2^Q$ are therefore the classes grouped as $\{0,1\}$ and $\{2,3\}$ modulo four. From the first group move to $1\bmod8$ and from the second to $3\bmod8$. Applying $(3z+1)/2$ there switches groups. Fix the resulting nonperiodic $a\in P_R(x)$ in the required class.
+
+For $N\ge Q$ take the event in \eqref{eq:cyl} at $t=N+1$ and stop at the first crossing $s\ge N$. Each resulting word $w$ has $s=N$ or $N+1$, $d\le C_0N$ and $-B_0\le\beta_w\le0$. Since the tail vanishes modulo $2^s$, $\beta_w\equiv a\bmod2^s$. Thus
+\[
+ z_w=(3^d a-N_w)/2^s
+\]
+is a positive integer. Again intermediate values are integral by the two denominator argument. They are positive by the inverse updates $(3z-c_i)/2^i$, and $R^d(z_w)=a$. At fixed length the orbit recovers the digits by reduction modulo three. Different lengths cannot give the same source by nonperiodicity. Since the stopped cylinders cover the event,
+\[
+ \sum_w\frac1{z_w}\ \ge\ \frac{2^N}{a+B_0}\sum_w3^{-d}
+ \ \ge\ \frac{\delta}{2(a+B_0)} .
+\]
+All sources are at most $(a+B_0)3^{C_0N}$. Summing over every other $N$ up to $\lfloor\log_3(X/(a+B_0))/C_0\rfloor$ avoids repeated words, since the two possible totals at different chosen levels are disjoint. This proves \eqref{eq:reverse}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $x\in F$, then $L_X(F)\ge L_X(P_R(x))$. By \eqref{eq:reverse} this contradicts Proposition~\ref{prop:sparse}, whose hypothesis \eqref{eq:ordinary} was just proved.
+\end{proof}

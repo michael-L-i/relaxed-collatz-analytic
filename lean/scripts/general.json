@@ -1,0 +1,27 @@
+{
+  "export_file_path": "general.export",
+  "use_stdin": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "num_threads": 3,
+  "pp_declars": [
+    "RelaxedCollatz.Fwd",
+    "RelaxedCollatz.Fwd.refl",
+    "RelaxedCollatz.Fwd.triple",
+    "RelaxedCollatz.Fwd.half",
+    "RelaxedCollatz.relaxedPath",
+    "RelaxedCollatz.ordinaryPredecessorLower",
+    "RelaxedCollatz.Hole35Light.ReverseWord.Selected.Retain.word_bound"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false
+  },
+  "print_success_message": true
+}
